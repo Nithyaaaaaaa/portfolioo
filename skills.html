@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills | Nithyashree</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+.skills-section { padding: 100px 8%; }
+
+.skills-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.skill-category-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.skill-category-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rim);
+}
+
+.skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--rim);
+  border-radius: 16px;
+  padding: 22px 30px;
+  min-width: 180px;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(30px) scale(0.94);
+}
+
+.skill-item.visible {
+  animation: skillPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes skillPop {
+  0%   { opacity: 0; transform: translateY(30px) scale(0.93); }
+  65%  { opacity: 1; transform: translateY(-5px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.skill-item:hover {
+  border-color: rgba(124,156,191,0.45);
+  background: rgba(124,156,191,0.08);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+  transform: translateY(-4px);
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.skill-item-icon {
+  font-size: 34px;
+  color: var(--accent);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 38px;
+  text-align: center;
+}
+.skill-item-icon i { font-size: 34px; color: var(--accent); }
+
+.skill-item-info h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .skill-item { min-width: 130px; padding: 18px 20px; }
+  .skill-item-icon, .skill-item-icon i { font-size: 26px; }
+  .skill-item-info h4 { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<canvas id="starfield"></canvas>
+
+<header>
+  <nav class="navbar">
+    <div class="logo"><em>N</em>ithyashree</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+       <li><a href="education.html">Education</a></li>
+       <li><a href="skills.html" class="active">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+    </ul>
+    <a href="mailto:pithyashreeise28@gmail.com" class="nav-cta">Get in touch</a>
+    <button class="menu-toggle" id="menuToggle">&#9776;</button>
+  </nav>
+</header>
+
+<section class="skills-section">
+  <h2 class="section-title">Technical <em>Skills</em></h2>
+
+  <div class="skills-categories">
+
+    <!-- Programming -->
+    <div class="skill-category">
+      <div class="skill-category-label">Programming</div>
+      <div class="skill-items">
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fab fa-java"></i></div>
+          <div class="skill-item-info"><h4>Java</h4></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fab fa-python"></i></div>
+          <div class="skill-item-info"><h4>Python</h4></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="devicon-c-plain"></i></div>
+          <div class="skill-item-info"><h4>C</h4></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="devicon-cplusplus-plain"></i></div>
+          <div class="skill-item-info"><h4>C++</h4></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web Development -->
+    <div class="skill-category">
+      <div class="skill-category-label">Web Development</div>
+      <div class="skill-items">
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fab fa-html5"></i></div>
+          <div class="skill-item-info"><h4>HTML</h4></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fab fa-css3-alt"></i></div>
+          <div class="skill-item-info"><h4>CSS</h4></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fab fa-js-square"></i></div>
+          <div class="skill-item-info"><h4>JavaScript</h4></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Database & Tools -->
+    <div class="skill-category">
+      <div class="skill-category-label">Database &amp; Tools</div>
+      <div class="skill-items">
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fas fa-database"></i></div>
+          <div class="skill-item-info"><h4>MySQL</h4></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fas fa-database"></i></div>
+          <div class="skill-item-info"><h4>PostgreSQL</h4></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fas fa-cogs"></i></div>
+          <div class="skill-item-info"><h4>Maven</h4></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fas fa-book"></i></div>
+          <div class="skill-item-info"><h4>Hibernate</h4></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Machine Learning & AI -->
+    <div class="skill-category">
+      <div class="skill-category-label">Machine Learning &amp; AI</div>
+      <div class="skill-items">
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fas fa-brain"></i></div>
+          <div class="skill-item-info"><h4>Machine Learning</h4></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-item-icon"><i class="fas fa-robot"></i></div>
+          <div class="skill-item-info"><h4>Artificial Intelligence</h4></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo"><em>N</em>ithyashree</span>
+    </div>
+    <div class="footer-connect">
+      <h4>Let's Connect</h4>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/nithyashree-v-suresh-aa391b356" class="footer-link" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+        <a href="https://github.com/nithyaaaaaaa" class="footer-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        <a href="mailto:nithyashreevs11@gmail.com" class="footer-link"><i class="fas fa-envelope"></i> nithyashreevs11&#64;gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&#169; 2026 Nithyashree</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  window.addEventListener('load', () => {
+    const items = document.querySelectorAll('.skill-item');
+    items.forEach((item, i) => {
+      setTimeout(() => item.classList.add('visible'), 100 + i * 75);
+    });
+  });
+</script>
+</body>
+</html>
